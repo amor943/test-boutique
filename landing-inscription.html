@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combat Events — Inscription</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rouge: #E8000D;
+    --or: #C9A84C;
+    --noir: #0A0A0A;
+    --gris-fonce: #111111;
+    --gris: #1C1C1C;
+    --gris-clair: #2A2A2A;
+    --texte: #E0E0E0;
+    --texte-dim: #888;
+    --blanc: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--texte);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    height: 56px;
+    backdrop-filter: blur(10px);
+  }
+  nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--or);
+    letter-spacing: 3px;
+    margin-right: auto;
+  }
+  nav .nav-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--texte-dim);
+  }
+  nav .cta-nav {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--rouge);
+    color: var(--blanc);
+    padding: 0.45rem 1.2rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  nav .cta-nav:hover { background: #c00; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 6rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 90% at 75% 50%, rgba(232,0,13,0.1) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 15% 80%, rgba(201,168,76,0.07) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 80px);
+  }
+
+  .hero-number {
+    position: absolute;
+    right: 2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(10rem, 22vw, 20rem);
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--blanc);
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero h1 span { color: var(--or); display: block; }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: var(--texte-dim);
+    max-width: 520px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--or);
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    position: relative;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--rouge);
+    color: var(--blanc);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: #c00; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* OFFRES SELECTOR */
+  .offres-section {
+    padding: 5rem 4rem;
+    background: var(--gris-fonce);
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    letter-spacing: 0.05em;
+    color: var(--blanc);
+    line-height: 1;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title em { color: var(--or); font-style: normal; }
+
+  .offres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.04);
+    margin-bottom: 1rem;
+  }
+
+  .offre-card {
+    background: var(--gris-fonce);
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.25s;
+    border: 2px solid transparent;
+  }
+  .offre-card:hover { background: var(--gris); }
+  .offre-card.selected {
+    background: var(--gris);
+    border-color: var(--or);
+  }
+  .offre-card.selected::before {
+    content: '✓';
+    position: absolute;
+    top: 0.8rem; right: 0.8rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--or);
+    background: rgba(201,168,76,0.15);
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+
+  .offre-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: -0.8rem; right: 0.8rem;
+    line-height: 1;
+  }
+
+  .offre-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+
+  .offre-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--blanc);
+    margin-bottom: 0.3rem;
+  }
+
+  .offre-lieu {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--or);
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-bottom: 0.8rem;
+  }
+
+  .offre-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--blanc);
+    margin-bottom: 0.3rem;
+  }
+  .offre-price span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    color: var(--texte-dim);
+    font-weight: 400;
+  }
+
+  .offre-desc {
+    font-size: 0.82rem;
+    color: var(--texte-dim);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 0.8rem;
+    margin-top: 0.8rem;
+  }
+
+  /* FORM SECTION */
+  .form-section {
+    padding: 5rem 4rem;
+    position: relative;
+  }
+
+  .form-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(232,0,13,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative;
+  }
+
+  .form-info { }
+
+  .form-info p {
+    font-size: 0.9rem;
+    color: var(--texte-dim);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .form-guarantees {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .guarantee {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--gris);
+    border-left: 2px solid var(--or);
+  }
+
+  .guarantee-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  .guarantee-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.88rem;
+    color: var(--texte-dim);
+    line-height: 1.5;
+  }
+
+  .guarantee-text strong { color: var(--blanc); font-weight: 600; display: block; margin-bottom: 0.2rem; }
+
+  /* FORM */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-group {
+    position: relative;
+    margin-bottom: 1px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--texte-dim);
+    margin-bottom: 0.4rem;
+    padding-top: 1.2rem;
+    padding-left: 0.1rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--gris-fonce);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+    color: var(--blanc);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    padding: 0.9rem 1rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.15); font-size: 0.88rem; }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(201,168,76,0.4);
+    border-bottom-color: var(--or);
+    background: var(--gris);
+  }
+
+  .form-group select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .form-group select option {
+    background: var(--gris-fonce);
+    color: var(--texte);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+
+  .form-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+    margin: 1.5rem 0;
+  }
+
+  .form-section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 0.3rem;
+    padding-left: 0.1rem;
+  }
+
+  /* NIVEAU SELECTOR */
+  .niveau-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.04);
+    margin-top: 0.4rem;
+    margin-bottom: 1px;
+  }
+
+  .niveau-btn {
+    background: var(--gris-fonce);
+    border: 2px solid transparent;
+    color: var(--texte-dim);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.7rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .niveau-btn:hover { background: var(--gris); color: var(--blanc); }
+  .niveau-btn.active {
+    background: var(--gris);
+    border-color: var(--or);
+    color: var(--or);
+  }
+
+  /* RGPD */
+  .rgpd-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    background: var(--gris-fonce);
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-top: 1.5rem;
+  }
+
+  .rgpd-wrap input[type="checkbox"] {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--or);
+    cursor: pointer;
+    margin-top: 0.15rem;
+  }
+
+  .rgpd-wrap label {
+    font-size: 0.78rem;
+    color: var(--texte-dim);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .rgpd-wrap label a { color: var(--or); text-decoration: none; }
+  .rgpd-wrap label a:hover { text-decoration: underline; }
+
+  .submit-wrap { margin-top: 1.5rem; }
+
+  .btn-submit {
+    width: 100%;
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: var(--rouge);
+    color: var(--blanc);
+    padding: 1.1rem 2rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit:hover { background: #c00; }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit::after {
+    content: '→';
+    margin-left: 0.8rem;
+  }
+
+  .form-note {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--texte-dim);
+    text-align: center;
+    margin-top: 0.8rem;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .success-screen.show { display: block; }
+
+  .success-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+    color: var(--blanc);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-title span { color: var(--or); }
+
+  .success-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    color: var(--texte-dim);
+    line-height: 1.7;
+    margin-top: 0.8rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* COUNTER */
+  .urgency-bar {
+    background: var(--gris-fonce);
+    border: 1px solid rgba(232,0,13,0.2);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .urgency-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--texte-dim);
+  }
+
+  .urgency-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--rouge);
+    letter-spacing: 1px;
+  }
+
+  .spots-bar {
+    flex: 1; min-width: 100px;
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .spots-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rouge), var(--or));
+    width: 65%;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .stat-block {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+  }
+  .stat-block:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--or);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texte-dim);
+    margin-top: 0.3rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gris-fonce);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--or);
+    letter-spacing: 4px;
+  }
+
+  .footer-note {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--texte-dim);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+    margin: 0 4rem;
+  }
+
+  /* Error state */
+  .form-group.error input,
+  .form-group.error select,
+  .form-group.error textarea {
+    border-bottom-color: var(--rouge);
+  }
+
+  .error-msg {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--rouge);
+    margin-top: 0.3rem;
+    display: none;
+  }
+
+  .form-group.error .error-msg { display: block; }
+
+  @media (max-width: 900px) {
+    .form-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .offres-section, .form-section { padding: 3rem 1.5rem; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .footer-note { text-align: center; }
+    .divider { margin: 0 1.5rem; }
+    .stats-strip { flex-wrap: wrap; }
+    .stat-block { min-width: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    nav .nav-tag { display: none; }
+    .niveau-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 3.2rem; }
+    .offres-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">COMBAT EVENTS</div>
+  <span class="nav-tag">Inscriptions 2026</span>
+  <a href="#inscription" class="cta-nav">S'inscrire</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-number">2026</div>
+
+  <div class="hero-tag">Inscriptions ouvertes — Places limitées</div>
+  <h1>REJOINS<span>L'AVENTURE</span></h1>
+  <p class="hero-sub">Stages de boxe, JJB et arts martiaux en Tunisie, France et à l'international. Formations avec des figures emblématiques du sport de combat.</p>
+
+  <div class="hero-badges">
+    <span class="badge">Boxe Anglaise</span>
+    <span class="badge">JJB</span>
+    <span class="badge">Tunisie</span>
+    <span class="badge">France</span>
+    <span class="badge">Tous niveaux</span>
+    <span class="badge">2026</span>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#inscription" class="btn-primary">Réserver ma place</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-block">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Stages disponibles</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Pays</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">4–5j</div>
+    <div class="stat-label">Par stage</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">15</div>
+    <div class="stat-label">Places max / stage</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CHOIX DE L'OFFRE -->
+<section class="offres-section" id="offres">
+  <div class="section-tag">01 — Sélection</div>
+  <div class="section-title">CHOISIS <em>TON STAGE</em></div>
+
+  <div class="offres-grid" id="offresGrid">
+
+    <div class="offre-card" data-offre="Stage Club International — Tunisie (1 000€/pers.)" onclick="selectOffre(this)">
+      <div class="offre-num">01</div>
+      <div class="offre-icon">🥊</div>
+      <div class="offre-name">Stage Club — International</div>
+      <div class="offre-lieu">Tunisie · 5 jours</div>
+      <div class="offre-price">1 000€ <span>/ personne encaissé — dont 500€ subvention club</span></div>
+      <div class="offre-desc">Stage en Tunisie pour les adhérents. Ton club verse 500€ de subvention directement à toi — tu ne décaisses que 500€ de ta poche.</div>
+    </div>
+
+    <div class="offre-card" data-offre="Stage CREPS Boulouris — France (600€/pers.)" onclick="selectOffre(this)">
+      <div class="offre-num">02</div>
+      <div class="offre-icon">🏋️</div>
+      <div class="offre-name">Stage CREPS</div>
+      <div class="offre-lieu">Boulouris · 5 jours</div>
+      <div class="offre-price">600€ <span>/ personne · Transport à ta charge</span></div>
+      <div class="offre-desc">Stage en centre sportif professionnel sur la Côte d'Azur. Hébergement, salle et programme technique inclus.</div>
+    </div>
+
+    <div class="offre-card" data-offre="Stage JJB Adultes — Tunisie Premium (1 400€/pers.)" onclick="selectOffre(this)">
+      <div class="offre-num">03</div>
+      <div class="offre-icon">🥋</div>
+      <div class="offre-name">Stage JJB Adultes</div>
+      <div class="offre-lieu">Tunisie · Premium</div>
+      <div class="offre-price">1 400€ <span>/ personne</span></div>
+      <div class="offre-desc">Stage Jiu-Jitsu Brésilien adultes en Tunisie. Encadrement technique de haut niveau, groupe de 10 personnes max.</div>
+    </div>
+
+    <div class="offre-card" data-offre="Stage Premium Grand Nom — Tunisie (300–600€/pers.)" onclick="selectOffre(this)">
+      <div class="offre-num">04</div>
+      <div class="offre-icon">⭐</div>
+      <div class="offre-name">Stage Premium</div>
+      <div class="offre-lieu">Tunisie · 4 jours · Exclusif</div>
+      <div class="offre-price">300–600€ <span>/ accès stage</span></div>
+      <div class="offre-desc">Stage avec une figure emblématique de la boxe. Production photo/vidéo, expérience exclusive et unique. Places très limitées.</div>
+    </div>
+
+    <div class="offre-card" data-offre="Accueil Équipe Internationale — France (700€/pers.)" onclick="selectOffre(this)">
+      <div class="offre-num">05</div>
+      <div class="offre-icon">✈️</div>
+      <div class="offre-name">Accueil Équipe</div>
+      <div class="offre-lieu">France · Stage + Compétition</div>
+      <div class="offre-price">700€ <span>/ personne</span></div>
+      <div class="offre-desc">Accueil en France couplé à une compétition officielle. Idéal pour les clubs étrangers souhaitant se confronter au niveau européen.</div>
+    </div>
+
+  </div>
+  <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; color:var(--texte-dim); margin-top:0.8rem; letter-spacing:1px;">
+    Clique sur un stage pour le sélectionner — tu pourras préciser ton choix dans le formulaire.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORMULAIRE -->
+<section class="form-section" id="inscription">
+  <div class="section-tag">02 — Inscription</div>
+  <div class="section-title">TES <em>COORDONNÉES</em></div>
+
+  <div class="form-wrap">
+
+    <!-- INFO COLONNE GAUCHE -->
+    <div class="form-info">
+      <p>Remplis ce formulaire pour réserver ta place. Nous te recontactons sous 48h pour confirmer ta disponibilité, les modalités de paiement et les détails logistiques.</p>
+
+      <div class="urgency-bar">
+        <div>
+          <div class="urgency-text">Places restantes</div>
+          <div class="urgency-count">7 / 15</div>
+        </div>
+        <div class="spots-bar"><div class="spots-fill"></div></div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.7rem; letter-spacing:1px; color:var(--rouge); text-transform:uppercase; white-space:nowrap;">Remplissage rapide</div>
+      </div>
+
+      <div class="form-guarantees">
+        <div class="guarantee">
+          <div class="guarantee-icon">🔒</div>
+          <div class="guarantee-text">
+            <strong>Aucun paiement maintenant</strong>
+            Ce formulaire est une pré-inscription. Le règlement se fait après confirmation.
+          </div>
+        </div>
+        <div class="guarantee">
+          <div class="guarantee-icon">📩</div>
+          <div class="guarantee-text">
+            <strong>Réponse sous 48h</strong>
+            Tu recevras un email de confirmation avec toutes les infos pratiques et un lien de paiement sécurisé.
+          </div>
+        </div>
+        <div class="guarantee">
+          <div class="guarantee-icon">📋</div>
+          <div class="guarantee-text">
+            <strong>Programme détaillé inclus</strong>
+            Le planning jour par jour, les hébergements et les entraîneurs te seront communiqués à la confirmation.
+          </div>
+        </div>
+        <div class="guarantee">
+          <div class="guarantee-icon">🛡️</div>
+          <div class="guarantee-text">
+            <strong>Assurance RC Pro incluse</strong>
+            Chaque participant est couvert par notre assurance responsabilité civile professionnelle événementielle.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div>
+      <div id="formContainer">
+        <form id="inscriptionForm" novalidate>
+
+          <!-- IDENTITÉ -->
+          <div class="form-section-label">Identité</div>
+          <div class="form-row">
+            <div class="form-group" id="grp-prenom">
+              <label for="prenom">Prénom *</label>
+              <input type="text" id="prenom" name="prenom" placeholder="Mohamed" autocomplete="given-name" required>
+              <div class="error-msg">Prénom requis</div>
+            </div>
+            <div class="form-group" id="grp-nom">
+              <label for="nom">Nom *</label>
+              <input type="text" id="nom" name="nom" placeholder="Gharras" autocomplete="family-name" required>
+              <div class="error-msg">Nom requis</div>
+            </div>
+          </div>
+
+          <div class="form-group" id="grp-email">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="ton@email.com" autocomplete="email" required>
+            <div class="error-msg">Email valide requis</div>
+          </div>
+
+          <div class="form-group" id="grp-tel">
+            <label for="tel">Téléphone *</label>
+            <input type="tel" id="tel" name="tel" placeholder="+33 6 12 34 56 78" autocomplete="tel" required>
+            <div class="error-msg">Numéro de téléphone requis</div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <!-- CLUB & SPORT -->
+          <div class="form-section-label">Pratique sportive</div>
+
+          <div class="form-group" id="grp-club">
+            <label for="club">Club / Association</label>
+            <input type="text" id="club" name="club" placeholder="Nom de ton club (facultatif)">
+          </div>
+
+          <div class="form-group" id="grp-discipline">
+            <label for="discipline">Discipline principale *</label>
+            <select id="discipline" name="discipline" required>
+              <option value="" disabled selected>Sélectionner…</option>
+              <option>Boxe Anglaise</option>
+              <option>Jiu-Jitsu Brésilien (JJB)</option>
+              <option>Kick Boxing / Muay Thai</option>
+              <option>MMA</option>
+              <option>Karaté / Arts Martiaux</option>
+              <option>Autre</option>
+            </select>
+            <div class="error-msg">Sélectionne une discipline</div>
+          </div>
+
+          <div class="form-group">
+            <label>Niveau *</label>
+            <div class="niveau-grid" id="niveauGrid">
+              <button type="button" class="niveau-btn" onclick="selectNiveau(this, 'Débutant')">Débutant</button>
+              <button type="button" class="niveau-btn" onclick="selectNiveau(this, 'Intermédiaire')">Intermédiaire</button>
+              <button type="button" class="niveau-btn" onclick="selectNiveau(this, 'Avancé')">Avancé</button>
+              <button type="button" class="niveau-btn" onclick="selectNiveau(this, 'Compétiteur')">Compétiteur</button>
+            </div>
+            <input type="hidden" id="niveau" name="niveau">
+            <div class="error-msg" id="niveau-error" style="display:none;">Sélectionne ton niveau</div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <!-- STAGE -->
+          <div class="form-section-label">Stage souhaité</div>
+
+          <div class="form-group" id="grp-stage">
+            <label for="stage">Stage *</label>
+            <select id="stage" name="stage" required>
+              <option value="" disabled selected>Sélectionner un stage…</option>
+              <option>Stage Club International — Tunisie (1 000€/pers.)</option>
+              <option>Stage CREPS Boulouris — France (600€/pers.)</option>
+              <option>Stage JJB Adultes — Tunisie Premium (1 400€/pers.)</option>
+              <option>Stage Premium Grand Nom — Tunisie (300–600€/pers.)</option>
+              <option>Accueil Équipe Internationale — France (700€/pers.)</option>
+              <option>Pas encore décidé — me tenir informé</option>
+            </select>
+            <div class="error-msg">Sélectionne un stage</div>
+          </div>
+
+          <div class="form-group" id="grp-participants">
+            <label for="participants">Nombre de participants</label>
+            <select id="participants" name="participants">
+              <option>1 — Individuel</option>
+              <option>2 — Duo</option>
+              <option>3 — Trio</option>
+              <option>4–6 — Petit groupe</option>
+              <option>7+ — Grand groupe / Club</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message / Questions</label>
+            <textarea id="message" name="message" placeholder="Contraintes particulières, questions sur le programme, dates préférées…"></textarea>
+          </div>
+
+          <!-- RGPD -->
+          <div class="rgpd-wrap">
+            <input type="checkbox" id="rgpd" name="rgpd" required>
+            <label for="rgpd">
+              J'accepte que Combat Events conserve mes coordonnées pour me recontacter au sujet de mon inscription. Mes données ne seront pas transmises à des tiers. Conformément au RGPD, je peux demander leur suppression à tout moment à <a href="mailto:contact@combatevents.fr">contact@combatevents.fr</a>.
+            </label>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit" class="btn-submit" id="submitBtn">Envoyer ma pré-inscription</button>
+          </div>
+          <div class="form-note">Aucun paiement requis à ce stade · Réponse sous 48h</div>
+        </form>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="success-screen" id="successScreen">
+        <span class="success-icon">🥊</span>
+        <div class="success-title">PRÉ-INSCRIPTION <span>CONFIRMÉE</span></div>
+        <div class="success-sub">
+          Tu vas recevoir un email de confirmation. Nous te recontactons sous 48h avec les détails de ton stage et le lien de paiement sécurisé.
+        </div>
+        <div style="margin-top:2rem; padding:1.5rem; background:var(--gris-fonce); border:1px solid rgba(201,168,76,0.2); border-left:3px solid var(--or);">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--or); margin-bottom:0.5rem;">Prochaine étape</div>
+          <div style="font-size:0.87rem; color:var(--texte-dim); line-height:1.6;">Rejoins notre Instagram <strong style="color:var(--blanc);">@CombatEvents</strong> pour suivre les coulisses des stages et être le premier informé des nouveaux programmes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">COMBAT EVENTS</div>
+  <div class="footer-note">
+    Inscriptions 2026 · Document confidentiel<br>
+    contact@combatevents.fr · Tous droits réservés
+  </div>
+</footer>
+
+<script>
+  // Sync offre card click → select dropdown
+  function selectOffre(card) {
+    document.querySelectorAll('.offre-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    const offre = card.dataset.offre;
+    const select = document.getElementById('stage');
+    for (let opt of select.options) {
+      if (opt.value === offre) { opt.selected = true; break; }
+    }
+    // Scroll to form
+    setTimeout(() => {
+      document.getElementById('inscription').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+
+  // Sync dropdown → card highlight
+  document.getElementById('stage').addEventListener('change', function () {
+    const val = this.value;
+    document.querySelectorAll('.offre-card').forEach(card => {
+      card.classList.toggle('selected', card.dataset.offre === val);
+    });
+  });
+
+  // Niveau selector
+  let selectedNiveau = '';
+  function selectNiveau(btn, val) {
+    document.querySelectorAll('.niveau-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedNiveau = val;
+    document.getElementById('niveau').value = val;
+    document.getElementById('niveau-error').style.display = 'none';
+  }
+
+  // Form validation & submit
+  document.getElementById('inscriptionForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    const required = [
+      { id: 'prenom', grp: 'grp-prenom' },
+      { id: 'nom',    grp: 'grp-nom' },
+      { id: 'email',  grp: 'grp-email' },
+      { id: 'tel',    grp: 'grp-tel' },
+      { id: 'discipline', grp: 'grp-discipline' },
+      { id: 'stage',  grp: 'grp-stage' },
+    ];
+
+    required.forEach(({ id, grp }) => {
+      const el = document.getElementById(id);
+      const grpEl = document.getElementById(grp);
+      const empty = !el.value.trim();
+      const emailInvalid = id === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+      if (empty || emailInvalid) {
+        grpEl.classList.add('error');
+        valid = false;
+      } else {
+        grpEl.classList.remove('error');
+      }
+    });
+
+    if (!selectedNiveau) {
+      document.getElementById('niveau-error').style.display = 'block';
+      valid = false;
+    }
+
+    if (!document.getElementById('rgpd').checked) {
+      valid = false;
+      document.querySelector('.rgpd-wrap').style.borderColor = 'rgba(232,0,13,0.5)';
+    } else {
+      document.querySelector('.rgpd-wrap').style.borderColor = '';
+    }
+
+    if (!valid) return;
+
+    // Collect data
+    const data = {
+      prenom: document.getElementById('prenom').value.trim(),
+      nom: document.getElementById('nom').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      tel: document.getElementById('tel').value.trim(),
+      club: document.getElementById('club').value.trim(),
+      discipline: document.getElementById('discipline').value,
+      niveau: selectedNiveau,
+      stage: document.getElementById('stage').value,
+      participants: document.getElementById('participants').value,
+      message: document.getElementById('message').value.trim(),
+      timestamp: new Date().toISOString(),
+    };
+
+    console.log('Inscription:', data);
+    // TODO: POST data to your backend / webhook / Airtable / Make.com
+
+    // Show success
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Envoi en cours…';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('successScreen').classList.add('show');
+    }, 800);
+  });
+</script>
+
+</body>
+</html>
